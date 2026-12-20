@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101412">
+<title>MERVIN — TRADING HQ 2027</title>
+<style>
+:root{--bg:#0b0f0d;--panel:#121916;--panel2:#17211c;--line:#26332c;--text:#edf4ef;--muted:#91a198;--green:#7ee0a4;--green2:#37b879;--red:#ff7f86;--gold:#e7c77a;--radius:18px}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 85% -10%,#1a3326 0,transparent 34%),var(--bg);color:var(--text);font:14px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif}
+button,input,select,textarea{font:inherit}button{cursor:pointer}
+.shell{max-width:1440px;margin:auto;padding:28px 30px 60px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:18px;margin-bottom:28px}
+.brand{display:flex;align-items:center;gap:13px}.mark{height:42px;width:42px;border:1px solid #345343;border-radius:13px;display:grid;place-items:center;background:linear-gradient(145deg,#1d3929,#111a15);color:var(--green);font-size:20px}
+.eyebrow{font-size:10px;letter-spacing:.22em;color:var(--green);font-weight:800}.brand h1{font-size:19px;letter-spacing:.07em;margin:2px 0 0}.top-right{display:flex;align-items:center;gap:10px;color:var(--muted)}
+.pill{border:1px solid var(--line);padding:7px 11px;border-radius:99px;font-size:11px;background:#111814}
+.live-dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--green);margin-right:6px;box-shadow:0 0 10px #65d994}
+.hero{display:grid;grid-template-columns:1.5fr .8fr;gap:16px;margin-bottom:16px}
+.hero-main{padding:28px;background:linear-gradient(120deg,#17251d,#111815 70%);border:1px solid #2b4435;border-radius:22px;position:relative;overflow:hidden}
+.hero-main:after{content:"";position:absolute;width:270px;height:270px;border:1px solid #345640;border-radius:50%;right:-90px;top:-120px;box-shadow:0 0 0 35px #1b322455,0 0 0 70px #1b322422}
+.hero h2{font-size:clamp(24px,3vw,36px);line-height:1.13;max-width:560px;margin:12px 0}.hero p{color:var(--muted);max-width:520px;margin:0 0 22px}
+.actions{display:flex;gap:9px;flex-wrap:wrap}.btn{border:1px solid var(--line);border-radius:10px;padding:10px 14px;background:#1a241e;color:var(--text);font-weight:650}.btn.primary{background:var(--green);color:#07120b;border-color:var(--green)}.btn:hover{filter:brightness(1.12)}
+.hero-side{border:1px solid var(--line);background:linear-gradient(155deg,#18231d,#101613);border-radius:22px;padding:23px;display:flex;flex-direction:column;justify-content:space-between}
+.hero-side .big{font-size:30px;font-weight:750;letter-spacing:-.04em;margin:7px 0}.muted{color:var(--muted)}.positive{color:var(--green)}.negative{color:var(--red)}
+.section-head{display:flex;justify-content:space-between;align-items:end;margin:27px 0 12px}.section-head h3{margin:0;font-size:13px;letter-spacing:.16em}.section-head span{color:var(--muted);font-size:11px}
+.grid{display:grid;gap:13px}.stats{grid-template-columns:repeat(4,1fr)}.card{background:linear-gradient(160deg,#151e19,#101613);border:1px solid var(--line);border-radius:var(--radius);padding:18px;min-width:0}
+.stat-label{color:var(--muted);font-size:11px}.stat-value{font-size:25px;font-weight:750;letter-spacing:-.04em;margin:8px 0 3px}.stat-foot{font-size:11px;color:var(--muted)}
+.two{grid-template-columns:1.25fr .75fr}.three{grid-template-columns:repeat(3,1fr)}
+.chart-card{min-height:280px}.chart-top{display:flex;justify-content:space-between;align-items:start}.chart-top h4,.card h4{margin:0 0 4px;font-size:14px}.chart{width:100%;height:185px;margin-top:15px;display:block}.chart-labels{display:flex;justify-content:space-between;color:var(--muted);font-size:10px}
+.model{position:relative;overflow:hidden}.model:after{content:"";position:absolute;right:-28px;top:-35px;width:100px;height:100px;border-radius:50%;background:#60d88a12}.model-tag{font-size:10px;letter-spacing:.15em;color:var(--green);font-weight:800}.model h4{font-size:21px;margin:8px 0}.model p{color:var(--muted);font-size:12px;min-height:50px}.model ul{padding-left:17px;margin:12px 0 0;color:#c4d0c8;font-size:11px}.model li{margin:5px 0}
+.account{display:flex;justify-content:space-between;gap:10px;align-items:center}.account-name{font-weight:700}.account-sub{font-size:11px;color:var(--muted)}.status{font-size:10px;padding:5px 8px;border-radius:99px;background:#20392a;color:var(--green);border:1px solid #31543d}
+.progress{height:6px;border-radius:9px;background:#25322b;overflow:hidden;margin:13px 0 8px}.progress i{display:block;height:100%;background:linear-gradient(90deg,#3caa70,#8be4a8);border-radius:9px}
+.table-wrap{overflow:auto}.table{width:100%;border-collapse:collapse;min-width:650px}.table th{text-align:left;color:var(--muted);font-size:10px;font-weight:650;letter-spacing:.1em;padding:12px 10px;border-bottom:1px solid var(--line)}.table td{padding:13px 10px;border-bottom:1px solid #202b24;font-size:12px}.table tr:last-child td{border:0}.tag{padding:4px 7px;border-radius:7px;background:#202b24;color:#cbd8d0;font-size:10px}.tag.cipher{color:#8be3ac;background:#183024}.tag.onyx{color:#c4a8ff;background:#28203b}
+.risk-list{display:grid;gap:11px}.risk-row{display:flex;justify-content:space-between;gap:15px;padding-bottom:10px;border-bottom:1px solid #243029}.risk-row:last-child{border:0;padding:0}.risk-row strong{font-size:12px}.risk-row span{font-size:11px;color:var(--muted);text-align:right}
+.quicklinks{display:flex;flex-wrap:wrap;gap:8px}.quicklinks a{color:#b6d9c2;text-decoration:none;border:1px solid var(--line);padding:8px 10px;border-radius:9px;font-size:11px;background:#121a15}.quicklinks a:hover{border-color:#568268}
+.footer{margin-top:28px;padding-top:15px;border-top:1px solid var(--line);color:var(--muted);font-size:10px;display:flex;justify-content:space-between;gap:10px}
+.modal{position:fixed;inset:0;background:#000a;display:none;place-items:center;padding:18px;z-index:10}.modal.open{display:grid}.dialog{width:min(520px,100%);background:#141d18;border:1px solid #3b5143;border-radius:18px;padding:22px;box-shadow:0 25px 90px #0009}.dialog h3{margin:0 0 15px}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:11px}.field{display:grid;gap:5px}.field.full{grid-column:1/-1}.field label{font-size:10px;color:var(--muted)}.field input,.field select,.field textarea{width:100%;border:1px solid var(--line);background:#0c120e;color:var(--text);border-radius:9px;padding:10px;outline:none}.dialog-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:16px}
+@media(max-width:900px){.stats{grid-template-columns:repeat(2,1fr)}.hero{grid-template-columns:1fr}.two{grid-template-columns:1fr}.three{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.shell{padding:18px 14px 40px}.top{align-items:flex-start}.top-right{font-size:10px}.brand h1{font-size:15px}.stats{gap:8px}.card{padding:14px}.stat-value{font-size:21px}.three{grid-template-columns:1fr}.hero-main,.hero-side{padding:20px}.footer{flex-direction:column}}
+</style>
+</head>
+<body>
+<div class="shell">
+<header class="top">
+  <div class="brand"><div class="mark">↗</div><div><div class="eyebrow">PRIVATE TRADING WORKSPACE</div><h1>MERVIN <span style="color:var(--green)">—</span> TRADING HQ 2027</h1></div></div>
+  <div class="top-right"><span class="pill"><i class="live-dot"></i> SYSTEM READY</span><span class="pill" id="today">2027</span></div>
+</header>
+
+<section class="hero">
+  <div class="hero-main">
+    <div class="eyebrow">2027 / EXECUTION OVER EMOTION</div>
+    <h2>Trade the plan.<br><span style="color:var(--green)">Protect the capital.</span></h2>
+    <p>Your trading command centre for account health, daily execution, model performance and risk discipline.</p>
+    <div class="actions"><button class="btn primary" onclick="openModal()">＋ Log a trade</button><button class="btn" onclick="document.getElementById('journal').scrollIntoView({behavior:'smooth'})">View journal ↓</button></div>
+  </div>
+  <div class="hero-side">
+    <div><div class="eyebrow">2027 MAIN OBJECTIVE</div><div class="big">CONSISTENCY</div><div class="muted">A clean process beats forced trades.</div></div>
+    <div style="display:flex;justify-content:space-between;align-items:end"><div><div class="stat-label">Current execution streak</div><div class="big" style="font-size:23px">— days</div></div><div class="positive" style="font-size:11px">STAY DISCIPLINED ↗</div></div>
+  </div>
+</section>
+
+<div class="section-head"><h3>ACCOUNT OVERVIEW</h3><span>Update your figures in account tracker</span></div>
+<section class="grid stats">
+  <div class="card"><div class="stat-label">TOTAL ACCOUNT SIZE</div><div class="stat-value" id="totalSize">$0</div><div class="stat-foot">Across tracked accounts</div></div>
+  <div class="card"><div class="stat-label">CURRENT EQUITY</div><div class="stat-value" id="equity">$0</div><div class="stat-foot">Enter live equity in account records</div></div>
+  <div class="card"><div class="stat-label">TODAY'S P/L</div><div class="stat-value" id="todayPL">$0</div><div class="stat-foot">From trades logged today</div></div>
+  <div class="card"><div class="stat-label">WIN RATE</div><div class="stat-value" id="winRate">—%</div><div class="stat-foot">Based on logged wins and losses</div></div>
+</section>
+
+<div class="section-head"><h3>PERFORMANCE ANALYTICS</h3><span>Journal-derived · updates when you log trades</span></div>
+<section class="grid two">
+  <div class="card chart-card"><div class="chart-top"><div><h4>Equity curve</h4><div class="stat-label">Cumulative logged P/L</div></div><span class="pill" id="tradeCount">0 TRADES</span></div><svg class="chart" id="equityChart" viewBox="0 0 700 190" preserveAspectRatio="none" role="img" aria-label="Cumulative profit and loss chart"><defs><linearGradient id="area" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#65d995" stop-opacity=".28"/><stop offset="1" stop-color="#65d995" stop-opacity="0"/></linearGradient></defs><path id="areaPath" d="M0 160 L700 160 L700 190 L0 190Z" fill="url(#area)"/><path id="linePath" d="M0 160 L700 160" fill="none" stroke="#7ee0a4" stroke-width="3" stroke-linecap="round"/></svg><div class="chart-labels"><span>START</span><span>TRADE HISTORY</span><span>NOW</span></div></div>
+  <div class="card"><div class="chart-top"><div><h4>Model performance</h4><div class="stat-label">Net P/L by model</div></div><span class="pill">CIPHER / ONYX</span></div><div style="margin-top:24px"><div class="account"><span class="account-name">CIPHER</span><strong id="cipherPL" class="positive">$0</strong></div><div class="progress"><i id="cipherBar" style="width:0%"></i></div><div class="account"><span class="account-name">ONYX</span><strong id="onyxPL" style="color:#c4a8ff">$0</strong></div><div class="progress"><i id="onyxBar" style="width:0%;background:linear-gradient(90deg,#8062c8,#c4a8ff)"></i></div></div><div class="stat-foot" style="margin-top:22px">Use model tags consistently in every journal entry.</div></div>
+</section>
+
+<div class="section-head"><h3>STRATEGY PLAYBOOK</h3><span>Keep the rules visible</span></div>
+<section class="grid three">
+  <div class="card model"><div class="model-tag">MODEL 01 / GREEN</div><h4>CIPHER</h4><p>HTF direction with a return to a meaningful PD array and lower-timeframe confirmation.</p><ul><li>4H / 1H higher-timeframe IOF</li><li>Return to FVG or take STH / STL</li><li>Refine with OTE / PD Array if needed</li><li>15m / 5m breaker, inversion or FVG</li></ul></div>
+  <div class="card model"><div class="model-tag" style="color:#c4a8ff">MODEL 02 / VIOLET</div><h4>ONYX</h4><p>Liquidity sweep followed by a higher-timeframe imbalance retracement.</p><ul><li>Price must take a high or low</li><li>Look for 1H / 4H FVG retracement</li><li>15m / 5m breaker, IFVG or FVG</li><li>Only execute when full plan conditions align</li></ul></div>
+  <div class="card"><div class="eyebrow">PRE-TRADE GATE</div><h4 style="font-size:18px;margin:9px 0">No setup, no trade.</h4><div class="risk-list"><div class="risk-row"><strong>HTF bias clear?</strong><span>Required</span></div><div class="risk-row"><strong>Liquidity / PD array mapped?</strong><span>Required</span></div><div class="risk-row"><strong>Model confirmation?</strong><span>Required</span></div><div class="risk-row"><strong>Risk defined first?</strong><span>Required</span></div></div></div>
+</section>
+
+<div class="section-head"><h3>PROP FIRM PORTFOLIO</h3><span>Illustrative placeholders · enter verified account data</span></div>
+<section class="grid two">
+  <div class="card"><div class="account"><div><div class="account-name">Funding Pips</div><div class="account-sub">Standard account</div></div><span class="status">TRACK</span></div><div class="stat-value" style="font-size:22px;margin-top:18px" id="fpBalance">$0.00</div><div class="stat-foot">Live balance · set in account data</div><div class="progress"><i style="width:0%"></i></div></div>
+  <div class="card"><div class="account"><div><div class="account-name">Hyper Nova</div><div class="account-sub">Standard account</div></div><span class="status">TRACK</span></div><div class="stat-value" style="font-size:22px;margin-top:18px" id="hnBalance">$0.00</div><div class="stat-foot">Live balance · set in account data</div><div class="progress"><i style="width:0%"></i></div></div>
+</section>
+
+<div class="section-head" id="journal"><h3>TRADE JOURNAL</h3><button class="btn primary" onclick="openModal()">＋ Add trade</button></div>
+<section class="card table-wrap"><table class="table"><thead><tr><th>DATE</th><th>INSTRUMENT</th><th>MODEL</th><th>DIR.</th><th>RESULT</th><th>R MULTIPLE</th><th>NET P/L</th></tr></thead><tbody id="journalRows"><tr><td colspan="7" class="muted" style="text-align:center;padding:28px">No trades logged yet. Add your first trade to start the analytics.</td></tr></tbody></table></section>
+
+<div class="section-head"><h3>RISK & EXECUTION RULES</h3><span>Follow your saved Trading Plan</span></div>
+<section class="grid two">
+  <div class="card"><div class="eyebrow">NON-NEGOTIABLES</div><div class="risk-list" style="margin-top:15px"><div class="risk-row"><strong>Risk per trade</strong><span>Use your written 0.5–1% plan; respect account limits</span></div><div class="risk-row"><strong>Daily trade limit</strong><span>One trade per day in the saved plan</span></div><div class="risk-row"><strong>Daily loss limit</strong><span>Stop at the account-specific limit</span></div><div class="risk-row"><strong>After a loss</strong><span>No revenge trading or risk increase</span></div><div class="risk-row"><strong>After session</strong><span>Journal execution and review screenshots</span></div></div></div>
+  <div class="card"><div class="eyebrow">NOTION WORKSPACE LINKS</div><h4 style="margin:10px 0 14px">Your source of truth</h4><div class="quicklinks"><a href="https://app.notion.com/p/16ac583afd9d81bc97aec89960a59718" target="_blank" rel="noopener">Trading Plan ↗</a><a href="https://app.notion.com/p/43cc583afd9d811dac91deef8f9a19d7" target="_blank" rel="noopener">Trade Journal ↗</a><a href="https://app.notion.com/p/43cc583afd9d8199b38fe3b00d4bacd5" target="_blank" rel="noopener">Prop Accounts ↗</a><a href="https://app.notion.com/p/43cc583afd9d81f988afd22fbb11f4b1" target="_blank" rel="noopener">Risk Tracker ↗</a></div><p class="stat-foot" style="margin-top:16px">This coded dashboard is a visual companion. Entries saved here stay in this browser and do not automatically sync to Notion.</p></div>
+</section>
+<footer class="footer"><span>MERVIN — TRADING HQ 2027</span><span>PROCESS FIRST · CAPITAL PROTECTION · CONSISTENCY</span></footer>
+</div>
+
+<div class="modal" id="tradeModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+ <div class="dialog"><h3 id="modalTitle">Log a trade</h3><form id="tradeForm"><div class="formgrid">
+  <div class="field"><label for="date">DATE</label><input id="date" type="date" required></div>
+  <div class="field"><label for="instrument">INSTRUMENT</label><select id="instrument"><option>NQ</option><option>ES</option><option>GU</option><option>EU</option><option>XAU</option><option>Other</option></select></div>
+  <div class="field"><label for="model">MODEL</label><select id="model"><option>CIPHER</option><option>ONYX</option></select></div>
+  <div class="field"><label for="direction">DIRECTION</label><select id="direction"><option>Buy</option><option>Sell</option></select></div>
+  <div class="field"><label for="result">RESULT</label><select id="result"><option>Win</option><option>Loss</option><option>Breakeven</option></select></div>
+  <div class="field"><label for="r">R MULTIPLE</label><input id="r" type="number" step=".01" placeholder="e.g. 2"></div>
+  <div class="field"><label for="pl">NET P/L ($)</label><input id="pl" type="number" step=".01" required placeholder="e.g. 125"></div>
+  <div class="field"><label for="risk">RISK (%)</label><input id="risk" type="number" step=".01" placeholder="e.g. 0.5"></div>
+ </div><div class="dialog-actions"><button type="button" class="btn" onclick="closeModal()">Cancel</button><button class="btn primary" type="submit">Save trade</button></div></form></div>
+</div>
+<script>
+const KEY='mervin-trading-hq-2027';
+let trades=[];try{trades=JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){trades=[]}
+const money=n=>new Intl.NumberFormat('en-US',{style:'currency',currency:'USD',maximumFractionDigits:2}).format(n||0);
+function render(){
+ const total=trades.reduce((s,t)=>s+(+t.pl||0),0),wins=trades.filter(t=>t.result==='Win').length,losses=trades.filter(t=>t.result==='Loss').length;
+ const today=new Date().toISOString().slice(0,10),daypl=trades.filter(t=>t.date===today).reduce((s,t)=>s+(+t.pl||0),0);
+ document.getElementById('today').textContent=new Date().toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'});
+ document.getElementById('todayPL').textContent=money(daypl);document.getElementById('todayPL').className='stat-value '+(daypl>=0?'positive':'negative');
+ document.getElementById('equity').textContent=money(total);document.getElementById('totalSize').textContent='—';
+ document.getElementById('winRate').textContent=(wins+losses?Math.round(wins/(wins+losses)*100):'—')+(wins+losses?'%':'');
+ document.getElementById('tradeCount').textContent=trades.length+' TRADES';
+ const c=trades.filter(t=>t.model==='CIPHER').reduce((s,t)=>s+(+t.pl||0),0),o=total-c;
+ document.getElementById('cipherPL').textContent=money(c);document.getElementById('onyxPL').textContent=money(o);
+ const max=Math.max(Math.abs(c),Math.abs(o),1);document.getElementById('cipherBar').style.width=Math.abs(c)/max*100+'%';document.getElementById('onyxBar').style.width=Math.abs(o)/max*100+'%';
+ const body=document.getElementById('journalRows');body.innerHTML='';
+ if(!trades.length)body.innerHTML='<tr><td colspan="7" class="muted" style="text-align:center;padding:28px">No trades logged yet. Add your first trade to start the analytics.</td></tr>';
+ [...trades].reverse().forEach(t=>{const tr=document.createElement('tr');tr.innerHTML=`<td>${t.date}</td><td>${t.instrument}</td><td><span class="tag ${t.model.toLowerCase()}">${t.model}</span></td><td>${t.direction}</td><td>${t.result}</td><td>${t.r||'—'}R</td><td class="${+t.pl>=0?'positive':'negative'}">${money(+t.pl)}</td>`;body.appendChild(tr)});
+ drawChart();
+}
+function drawChart(){
+ const sorted=[...trades].sort((a,b)=>a.date.localeCompare(b.date));let vals=[0],sum=0;sorted.forEach(t=>{sum+=(+t.pl||0);vals.push(sum)});
+ const w=700,h=160,pad=12,min=Math.min(0,...vals),max=Math.max(1,...vals),range=max-min||1;
+ const pts=vals.map((v,i)=>[i/(Math.max(vals.length-1,1))*w, h-pad-((v-min)/range)*(h-2*pad)]);
+ const d=pts.map((p,i)=>(i?'L':'M')+p[0].toFixed(1)+' '+p[1].toFixed(1)).join(' ');
+ document.getElementById('linePath').setAttribute('d',d);
+ document.getElementById('areaPath').setAttribute('d',d+' L700 190 L0 190Z');
+}
+function openModal(){document.getElementById('tradeModal').classList.add('open');document.getElementById('date').value=new Date().toISOString().slice(0,10)}
+function closeModal(){document.getElementById('tradeModal').classList.remove('open')}
+document.getElementById('tradeForm').addEventListener('submit',e=>{e.preventDefault();const t={date:date.value,instrument:instrument.value,model:model.value,direction:direction.value,result:result.value,r:r.value,pl:pl.value,risk:risk.value};trades.push(t);localStorage.setItem(KEY,JSON.stringify(trades));render();e.target.reset();closeModal()});
+document.getElementById('tradeModal').addEventListener('click',e=>{if(e.target.id==='tradeModal')closeModal()});
+render();
+</script>
+</body>
+</html>
